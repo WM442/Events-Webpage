@@ -2,6 +2,14 @@
     box-sizing: border-box;
 }
 
+:root{
+    --eventix-pink: #FF1493;
+}
+
+.pink{
+    color: var(--eventix-pink);
+}
+
 html {
     font-size: 14px;
     position: relative;
@@ -49,7 +57,11 @@ body {
     min-width: 0;
     display: flex;
     overflow: hidden;
-    border: 3px solid darkgrey;
+    border: none;
+    border-radius: 8px;
+    box-shadow:
+        0 0 10px rgba(255, 20, 147, 0.5),
+        0 0 24px rgba(255, 20, 147, 0.35);
 }
 
 .carousel-side-image {
@@ -122,9 +134,52 @@ body {
     to {translate: -100%}
 }
 
+.card{
+    border: none;
+}
+
 footer {
   text-align: center;
   padding: 3px;
   background-color: cornflowerblue;
   color: white;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-card-link {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    text-decoration: none;
+}
+
+.hero-card-link .card {
+    background-color: cornflowerblue;
+    color: white;
+}
+
+.aura-dual,
+.aura-dual .card {
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .hero-actions {
+        justify-content: flex-start;
+    }
+}
+
+.aura-glow {
+    border-radius: 1rem;
+    box-shadow:
+        0 0 12px rgba(255, 20, 147, 0.4),
+        0 0 28px rgba(255, 20, 147, 0.4);
+}
+
+.aura-glow .card {
+    border-radius: inherit;
 }

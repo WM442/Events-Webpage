@@ -41,9 +41,17 @@
             <h1 class="text-5xl font-bold">Welcome to Eventix</h1>
             <p class="py-6">Discover, create, and manage amazing events. Join thousands of users who trust our platform
                 for seamless event planning and coordination.</p>
-            <a href="events.html" class="btn rounded-full min-w-[300px] btn-ntu btn-ntu-size">
-                Get Started
-            </a>
+                <div class="hero-actions">
+                    <a class="hero-card-link" href="events.html">
+                        <div class="aura aura-dual text-pink-600">
+                            <div class="card bg-primary text-primary-content">
+                                <div class="card-body items-center text-center">
+                                    <p class="text-2xl font-bold">Get Started Here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
         </div>
         <div>
             <img src="eventix-square.svg" class="rounded-box w-full max-w-sm">
@@ -72,19 +80,21 @@
             <div class="carousel-card">6</div>
         </div>
     </div>
-    <img class="carousel-side-image" src="events.jpg" alt="events">
+    <img class="carousel-side-image" src="generic-concert.png" alt="concert-picture">
 </div>
 
 <!-- Section about page -->
 <section class="bg-base-200 py-8" aria-labelledby="about-title">
     <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div>
-            <img src="events.jpg" class="rounded-box w-full max-w-sm">
+            <img src="blue-concert-image.png" class="rounded-box w-full max-w-sm">
         </div>
         <article>
             <h2 id="about-title" class="text-3x1 font bold mb-4"> About section</h2>
             <p class="mb-4">Text about site</p>
-            <a class="link" href="contact.html">Heres how to contact us</a>
+            <a class="link text-pink-500 hover:text-pink-700" href="contact.html">
+                Heres how to contact us 
+            </a>
         </article>
     </div>
 </section>
@@ -97,26 +107,32 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="card bg-base-100 border border-gray-200 shadow ">
+    <div class="aura aura-glow">
+        <div class="card bg-base-100 border">
             <div class="card-body items-center text-center">
                 <h3 class="card-title">Easy to Use</h3>
                 <p>Intuitive interface designed for everyone</p>
             </div>
         </div>
+    </div>
 
-        <div class="card bg-base-100 border border-gray-200 shadow ">
+    <div class="aura aura-glow">
+        <div class="card bg-base-100 border">
             <div class="card-body items-center text-center">
                 <h3 class="card-title">Powerful Features</h3>
                 <p>All the tools you need in one place</p>
             </div>
         </div>
+    </div>
 
-        <div class="card bg-base-100 border border-gray-200 shadow ">
+    <div class="aura aura-glow">
+        <div class="card bg-base-100 border">
             <div class="card-body items-center text-center">
                 <h3 class="card-title">24/7 Support</h3>
                 <p>We're here to help whenever you need us</p>
             </div>
         </div>
+    </div>
     </div>
 </section>
 
