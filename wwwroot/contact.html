@@ -1,23 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <link
-      href="https://cdn.jsdelivr.net/npm/daisyui@5"
-      rel="stylesheet"
-      type="text/css"
+            href="https://cdn.jsdelivr.net/npm/daisyui@5"
+            rel="stylesheet"
+            type="text/css"
     />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    
+
     <!-- Development-only CSS cache-busting: the loader adds a fresh
          timestamp on every page load, including CSS files pulled in with
          @import. Add more local stylesheets to data-css if needed. -->
     <script src="js/css-loader.js" data-css="css/site.css"></script>
-    <noscript><link rel="stylesheet" href="css/site.css" /></noscript>
+    <noscript><link href="css/site.css" rel="stylesheet"/></noscript>
 
-    <title>Contact Us - Event App</title>
+    <title>Event App</title>
   </head>
+
+<!-- Navigation bar -->
+<header>
+    <div class="navbar bg-base-100">
+        <div class="flex-1">
+            <a class="btn btn-ghost normal-case text-xl" href="index.html"><img src="eventix-logo.svg" alt="Eventix" class="site-logo"></a>
+        </div>
+        <div class="flex-none">
+            <ul class="menu menu-horizontal px-1">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+</header>
+
   <body>
     <!-- Hero Section -->
     <div class="hero min-h-48 bg-base-200">
@@ -71,5 +86,12 @@
     </section>
 
     <script src="js/site.js"></script>
+
+<footer>
+  <p>Made by William Martin<br>
+  <a href="N1375366@my.ntu.ac.uk">N1375366@my.ntu.ac.uk</a></p>
+  <a class="link" href="contact.html">Contact Us</a>
+</footer>
+
   </body>
 </html>
