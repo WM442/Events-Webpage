@@ -1,4 +1,4 @@
-
+/*
 function buildCard(id, title, imageURL){
     return `
     <div class="card bg-base-100 w-96 shadow-sm">
@@ -34,3 +34,63 @@ function buildAPICards() {
 
 let dynamicContent = document.querySelector('#dynamic-content');
 buildAPICards();
+*/
+
+const API_BASE = "http://localhost:5201/api";
+const container = document.querySelector("#dynamic-content");
+
+async function getToken(){
+    let token = sessionStorage.getItem("apiToken");
+
+    if (!token){
+        const response = await fetch(`${API_BASE}/auth`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ fullname: "Events page" })
+        });
+
+    if (!response.ok) throw new Error("Couldn't get API token");
+
+    const data = await response.json();
+    token = data.token;
+    sessionStorage.setItem("apiToken", token);
+    }
+
+    return token;
+}
+
+async function loadEvents(){
+    try {
+        const token = await getToken();
+        const response = await fetch(`${API_BASE}/events`, {
+            headers: {Authorization: `Bearer ${token}`}
+        });
+
+        if (!response.ok) throw new Error(`Events request failed (${response.status})`);
+
+        const events = await response.json();
+        container.replaceChildren();
+
+        for (const event of events){
+            const card = document.createElement("article");
+            const title = document.createElement("h2");
+            const description = document.createElement("p");
+            const location = document.createElement("p");
+
+            title.textContent = event.title;
+            description.textContent = event.description;
+            location.textContent = event.location;
+
+            card.className = "card bg-base-100 shadow-sm";
+            card.append(title, description, location);
+            container.append(card);
+        }
+
+        if (events.length == 0) container.textContent = "No events found.";
+        } catch(error){
+            console.error(error);
+            container.textContent = "Could not load events.";
+        }
+    }
+
+loadEvents();
