@@ -38,6 +38,28 @@
 <body>
     <div id="dynamic-content"></div>
 
+<template id="event-card-template">
+    <article class="card bg-base-100 shadow-xl">
+        <figure>
+            <img data-image alt="" class="w-full h-48 object-cover" />
+        </figure>
+
+        <div class="card-body">
+            <span data-category class="badge badge-primary"></span>
+            <h2 data-title class="card-title"></h2>
+            <p data-description></p>
+
+            <div class="text-sm opacity-70">
+                <p data-location></p>
+                <p data-date></p>
+                <p data-organizer></p>
+            </div>
+        </div>
+    </article>
+</template>
+
+
+
     <script src="js/events.js"></script>
 </body>
 
