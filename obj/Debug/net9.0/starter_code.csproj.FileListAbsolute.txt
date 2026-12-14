@@ -27,7 +27,6 @@ C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\scopedcss\Pa
 C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\scopedcss\bundle\starter_code.styles.css
 C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\scopedcss\projectbundle\starter_code.bundle.scp.css
 C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\pqnvw6tpl7-{0}-ji1tpmyika-ji1tpmyika.gz
-C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\l0zlvsre0j-{0}-tfprtpta9t-tfprtpta9t.gz
 C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\xhoh9s8y8s-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\cbukpg8xyy-{0}-i2v80o8ig0-i2v80o8ig0.gz
 C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\f6lgxoogcn-{0}-agp80tu62r-agp80tu62r.gz
@@ -104,8 +103,9 @@ c:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\starter_code
 c:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\e65pjt9oro-{0}-qfcczsdh7v-qfcczsdh7v.gz
 c:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\7qybnywygo-{0}-xvxs94z43b-xvxs94z43b.gz
 c:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\ji37lk55wc-{0}-n4cfysz0qx-n4cfysz0qx.gz
-c:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\qw6fig0b4f-{0}-uqkscpnzzz-uqkscpnzzz.gz
-c:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\6duk9183xi-{0}-pc5mvxqt5f-pc5mvxqt5f.gz
 c:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\ovyi64adyh-{0}-4rh6m8b9s8-4rh6m8b9s8.gz
 c:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\8rzuiqxog2-{0}-arixu9o05f-arixu9o05f.gz
-c:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\lh7ud0mwcr-{0}-l7cft15zrp-l7cft15zrp.gz
+C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\l0zlvsre0j-{0}-fkv4701uax-fkv4701uax.gz
+C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\qw6fig0b4f-{0}-wlsr0qab4y-wlsr0qab4y.gz
+C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\lh7ud0mwcr-{0}-vncp92h3ob-vncp92h3ob.gz
+C:\Users\willi\Downloads\starter_code\starter_code\obj\Debug\net9.0\compressed\6duk9183xi-{0}-4j8ik1m87x-4j8ik1m87x.gz

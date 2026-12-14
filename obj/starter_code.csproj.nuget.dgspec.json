@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\willi\\Downloads\\starter_code\\starter_code\\starter_code.csproj": {}
+    "C:\\Users\\willi\\Downloads\\starter_code\\starter_code\\starter_code.csproj": {}
   },
   "projects": {
-    "c:\\Users\\willi\\Downloads\\starter_code\\starter_code\\starter_code.csproj": {
+    "C:\\Users\\willi\\Downloads\\starter_code\\starter_code\\starter_code.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\willi\\Downloads\\starter_code\\starter_code\\starter_code.csproj",
+        "projectUniqueName": "C:\\Users\\willi\\Downloads\\starter_code\\starter_code\\starter_code.csproj",
         "projectName": "starter_code",
-        "projectPath": "c:\\Users\\willi\\Downloads\\starter_code\\starter_code\\starter_code.csproj",
+        "projectPath": "C:\\Users\\willi\\Downloads\\starter_code\\starter_code\\starter_code.csproj",
         "packagesPath": "C:\\Users\\willi\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\willi\\Downloads\\starter_code\\starter_code\\obj\\",
+        "outputPath": "C:\\Users\\willi\\Downloads\\starter_code\\starter_code\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

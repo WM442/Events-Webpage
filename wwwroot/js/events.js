@@ -36,7 +36,7 @@ let dynamicContent = document.querySelector('#dynamic-content');
 buildAPICards();
 */
 
-const API_BASE = "http://localhost:5201/api";
+const API_BASE = "/api";
 const container = document.querySelector("#dynamic-content");
 
 async function getToken(){
