@@ -59,6 +59,28 @@ async function getToken(){
     return token;
 }
 
+function renderEvents(events) {
+  const template = document.querySelector("#event-card-template");
+  container.replaceChildren();
+
+  if (events.length === 0) {
+    container.textContent = "No events found.";
+    return;
+  }
+
+  for (const event of events) {
+    const card = template.content.cloneNode(true);
+
+    card.querySelector("[data-category]").textContent = event.category ?? "";
+    card.querySelector("[data-title]").textContent = event.title ?? "";
+    card.querySelector("[data-description]").textContent = event.description ?? "";
+    card.querySelector("[data-location]").textContent = event.location ?? "";
+    card.querySelector("[data-date]").textContent = event.eventDate ?? "";
+
+    container.append(card);
+  }
+}
+
 async function loadEvents(){
     try {
         const token = await getToken();
@@ -69,24 +91,7 @@ async function loadEvents(){
         if (!response.ok) throw new Error(`Events request failed (${response.status})`);
 
         const events = await response.json();
-        container.replaceChildren();
-
-        for (const event of events){
-            const card = document.createElement("article");
-            const title = document.createElement("h2");
-            const description = document.createElement("p");
-            const location = document.createElement("p");
-
-            title.textContent = event.title;
-            description.textContent = event.description;
-            location.textContent = event.location;
-
-            card.className = "card bg-base-100 shadow-sm";
-            card.append(title, description, location);
-            container.append(card);
-        }
-
-        if (events.length == 0) container.textContent = "No events found.";
+        renderEvents(events);
         } catch(error){
             console.error(error);
             container.textContent = "Could not load events.";
