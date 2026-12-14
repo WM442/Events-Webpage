@@ -93,4 +93,36 @@ async function loadEvents(){
         }
     }
 
+async function addEvent() {
+  const token = await getToken();
+
+  const eventResponse = await fetch(`${API_BASE}/events`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      category: "Music",
+      title: "Generic Music Concert",
+      description: "Local music concert",
+      location: "Nottingham",
+      eventDate: "2026-12-14"
+    })
+  });
+
+  if (!eventResponse.ok) {
+    throw new Error(
+      `Event creation failed: ${eventResponse.status} ${await eventResponse.text()}`
+    );
+  }
+
+  return eventResponse.json();
+}
+
 loadEvents();
+
+/*addEvent()
+    .then(event => console.log("Created event:", event))
+    .catch(error => console.error(error));
+*/
