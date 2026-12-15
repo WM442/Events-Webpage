@@ -23,7 +23,11 @@ async function getToken(){
 
 const categoryImages = {
     music: "https://www.theupcoming.co.uk/wp-content/uploads/2012/05/pexels-generic-live-music-audience-celebration-concert-1190297.jpg",
-    food: "https://www.tastingtable.com/img/gallery/is-there-a-real-difference-between-name-brand-and-generic-canned-goods/intro-1704758737.jpg"
+    food: "https://www.tastingtable.com/img/gallery/is-there-a-real-difference-between-name-brand-and-generic-canned-goods/intro-1704758737.jpg",
+    art: "https://img.magnific.com/free-photo/frame-stationary-items-creativity-art-studio_23-2148660932.jpg?semt=ais_hybrid&w=740&q=80",
+    health: "https://images.pexels.com/photos/12585206/pexels-photo-12585206.jpeg?auto=compress&w=1260&h=750&dpr=1",
+    travel: "https://nova-live.imgix.net//migration-SurvivingBusinessTravelIMGT.jpg?w=900&fit=crop&fill=solid&fill-color=transparent",
+    fashion: "https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,h_676,q_65,w_599/v1/clients/fortworth/pexels_karolina_grabowska_5706277_ed822a51-5515-4ccb-b82d-7caf4e56c947.jpg"
 };
 
 function renderEvents(events) {
