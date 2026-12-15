@@ -1,41 +1,3 @@
-/*
-function buildCard(id, title, imageURL){
-    return `
-    <div class="card bg-base-100 w-96 shadow-sm">
-        <figure>
-            <img src="${imageURL}" alt="${title}" />
-        </figure>
-        <div class="card-body">
-            <h2 class="card-title">${title}</h2>
-        </div>
-    </div>
-    `;
-}
-
-
-function buildAPICards() {
-    fetch("https://jsonplaceholder.typicode.com/photos")
-    .then((response) => response.json())
-    .then((images) => {
-    for (let i = 0; i < 20; i++) {
-        let id = images[i].id;
-        let title = images[i].title;
-        let imageUrl = images[i].thumbnailUrl;
-        let cardHtml = buildCard(id, title, imageUrl);
-        dynamicContent.innerHTML += cardHtml;
-    }
-    })
-    .catch((error) => {
-        console.log("Something went wrong");
-    });
-}
-
-
-
-let dynamicContent = document.querySelector('#dynamic-content');
-buildAPICards();
-*/
-
 const API_BASE = "/api";
 const container = document.querySelector("#dynamic-content");
 
@@ -59,6 +21,11 @@ async function getToken(){
     return token;
 }
 
+const categoryImages = {
+    music: "https://www.theupcoming.co.uk/wp-content/uploads/2012/05/pexels-generic-live-music-audience-celebration-concert-1190297.jpg",
+    food: "https://www.tastingtable.com/img/gallery/is-there-a-real-difference-between-name-brand-and-generic-canned-goods/intro-1704758737.jpg"
+};
+
 function renderEvents(events) {
   const template = document.querySelector("#event-card-template");
   container.replaceChildren();
@@ -76,6 +43,19 @@ function renderEvents(events) {
     card.querySelector("[data-description]").textContent = event.description ?? "";
     card.querySelector("[data-location]").textContent = event.location ?? "";
     card.querySelector("[data-date]").textContent = event.eventDate ?? "";
+
+    const category = event.category?.trim().toLowerCase();
+    const categoryImage = categoryImages[category];
+
+    const imageUrl = categoryImage
+    ?? event.images?.[0]
+    ?? event.imageUrls;
+
+    if (imageUrl) {
+        const image = card.querySelector("[data-image]");
+        image.src = imageUrl;
+        image.alt = event.title ?? "Event image";
+    }
 
     container.append(card);
   }
