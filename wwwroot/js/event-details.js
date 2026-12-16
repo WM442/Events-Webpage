@@ -1,6 +1,9 @@
 const API_BASE = "/api";
 const container = document.querySelector("#event-details");
 
+const parameters = new URLSearchParams(window.location.search);
+const eventID = parameters.get("id");
+
 async function getToken(){
     let token = sessionStorage.getItem("apiToken");
 
@@ -8,7 +11,7 @@ async function getToken(){
         const response = await fetch(`${API_BASE}/auth`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ fullname: "Events page" })
+            body: JSON.stringify({ fullname: "Event details page" })
         });
 
     if (!response.ok) throw new Error("Couldn't get API token");
@@ -22,65 +25,58 @@ async function getToken(){
 }
 
 function renderEvent(event){
-    const template = document.querySelector("#event-card-template");
-    container.replaceChildren();
+    container.querySelector("[data-event-category]").textContent = event.category ?? "";
+    container.querySelector("[data-event-title]").textContent = event.title ?? "";
+    container.querySelector("[data-event-description]").textContent = event.description ?? "";
+    container.querySelector("[data-event-location]").textContent = event.location ?? "";
+    container.querySelector("[data-event-date]").textContent = event.eventDate ?? "";
+    container.querySelector("[data-event-organiser]").textContent = event.organizer?.fullname ?? "No organizer";
 
-    if (event.length === 0) {
-    container.textContent = "Event not found.";
-    return;
-  }
-
-   for (const event of event) {
-    const card = template.content.cloneNode(true);
-
-    card.querySelector("[data-event-category]").textContent = event.category ?? "";
-    card.querySelector("[data-event-title]").textContent = event.title ?? "";
-    card.querySelector("[data-event-description]").textContent = event.description ?? "";
-    card.querySelector("[data-event-location]").textContent = event.location ?? "";
-    card.querySelector("[data-event-date]").textContent = event.eventDate ?? "";
-
-    const category = event.category?.trim().toLowerCase();
-    const categoryImage = categoryImages[category];
-
-    const imageUrl = categoryImage
-    ?? event.images?.[0]
-    ?? event.imageUrls;
+    const imageUrl = event.images?.[0] ?? event.imageUrls;
 
     if (imageUrl) {
-        const image = card.querySelector("[data-image]");
+        const image = container.querySelector("[data-event-image]");
         image.src = imageUrl;
         image.alt = event.title ?? "Event image";
     }
 
-    const cardElement = card.querySelector(".card");
-    cardElement.addEventListener("click", () => {
-    window.location.href = `/event-details.html?id=${event.id}`;
-    });
+    const commentsContainer = container.querySelector("[data-events-comments]");
 
-    container.append(card);
-  }
+    commentsContainer.replaceChild();
+
+    if (!event.comments?.length){
+        commentsContainer.textContent = "No comments.";
+        return;
+    }
+
+    for (const comment of event.comments){
+        const commentElement = document.createElement("p");
+        commentElement.textContent = comment.text ?? comment.content ?? comment.comment ?? "";
+        commentsContainer.append(commentElement);
+    }
+  
 }
 
 async function loadEvent(){
+    if (!eventID){
+        container.textContent = "No event selected.";
+        return;
+    }
+
     try {
         const token = await getToken();
-        const response = await fetch(`${API_BASE}/events`, {
+        const response = await fetch(`${API_BASE}/events/${eventID}`, {
             headers: {Authorization: `Bearer ${token}`}
         });
 
         if (!response.ok) throw new Error(`Event not found (${response.status})`);
 
         const event = await response.json();
-        renderEvents(event);
+        renderEvent(event);
         } catch(error){
             console.error(error);
             container.textContent = "Could not load event.";
         }
     }
 
-
-
-loadEvent().catch(error => {
-    console.error(error);
-    container.textContent = error.message;
-});
+loadEvent();
