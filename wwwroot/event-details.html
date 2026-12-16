@@ -36,13 +36,32 @@
 </header>
 
 <body>
-    <div class="hero min-h-48 bg-base-200"></div>
+    <div class="hero min-h-48 bg-base-200">
 
     <main id="event-details" class="events-page-container">
     <article class="card bg-base-100 shadow-xl">
-            <figure>
-                <img data-event-image alt="" class="w-full h-48 object-cover" />
-            </figure>
+        <figure>
+            <div class="event-image-row">
+                <div class="event-image-carousel" id="event-image-carousel">
+                    <div class="group">
+                        <div class="event-image-carousel-card">1</div>
+                        <div class="event-image-carousel-card">2</div>
+                        <div class="event-image-carousel-card">3</div>
+                        <div class="event-image-carousel-card">4</div>
+                        <div class="event-image-carousel-card">5</div>
+                        <div class="event-image-carousel-card">6</div>
+                    </div>
+                    <div class="group">
+                        <div class="event-image-carousel-card">1</div>
+                        <div class="event-image-carousel-card">2</div>
+                        <div class="event-image-carousel-card">3</div>
+                        <div class="event-image-carousel-card">4</div>
+                        <div class="event-image-carousel-card">5</div>
+                        <div class="event-image-carousel-card">6</div>
+                    </div>
+                </div>
+            </div>
+        </figure>
 
             <div class="card-body">
                 <span data-event-category class="badge badge-primary"></span>
@@ -62,7 +81,7 @@
         </article>
 
     </main>
-
+    </div>
 
     <script src="js/event-details.js"></script>
 </body>

@@ -30,7 +30,7 @@ function renderEvent(event){
     container.querySelector("[data-event-description]").textContent = event.description ?? "";
     container.querySelector("[data-event-location]").textContent = event.location ?? "";
     container.querySelector("[data-event-date]").textContent = event.eventDate ?? "";
-    container.querySelector("[data-event-organiser]").textContent = event.organizer?.fullname ?? "No organizer";
+    container.querySelector("[data-event-organizer]").textContent = event.organizer?.fullname ?? "No organizer";
 
     const imageUrl = event.images?.[0] ?? event.imageUrls;
 
@@ -40,9 +40,9 @@ function renderEvent(event){
         image.alt = event.title ?? "Event image";
     }
 
-    const commentsContainer = container.querySelector("[data-events-comments]");
+    const commentsContainer = container.querySelector("[data-event-comments]");
 
-    commentsContainer.replaceChild();
+    commentsContainer.replaceChildren();
 
     if (!event.comments?.length){
         commentsContainer.textContent = "No comments.";

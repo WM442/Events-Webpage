@@ -196,3 +196,51 @@ footer {
 .aura-glow .card {
     border-radius: inherit;
 }
+
+
+.event-image-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: 90%;
+    max-width: 1100px;
+    margin: 1rem auto 100px;
+    
+}
+
+.event-image-carousel {
+    margin: 0;
+    flex: 7 1 0;
+    min-width: 0;
+    display: flex;
+    overflow: hidden;
+    border: none;
+    border-radius: 8px;
+    box-shadow:
+        0 0 10px rgba(255, 20, 147, 0.5),
+        0 0 24px rgba(255, 20, 147, 0.35);
+}
+
+#event-image-carousel:has(.event-image-carousel-card:hover) .group{
+    animation-play-state:paused;
+}
+
+.event-image-carousel-card{
+    flex: 0 0 5em;
+    height: 4.5em;
+    padding: 1em;
+    background: cornflowerblue;
+    font-size: 2.5rem;
+    border-radius: .2rem;
+    text-align: center;
+    align-content: center;
+    position: relative;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.event-image-carousel-card:hover{
+    transform: scale(1.06);
+    z-index: 1;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 25%);
+    cursor: pointer;
+}
