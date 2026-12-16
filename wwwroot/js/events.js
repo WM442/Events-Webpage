@@ -61,6 +61,11 @@ function renderEvents(events) {
         image.alt = event.title ?? "Event image";
     }
 
+    const cardElement = card.querySelector(".card");
+    cardElement.addEventListener("click", () => {
+    window.location.href = `/event-details.html?id=${event.id}`;
+    });
+
     container.append(card);
   }
 }
