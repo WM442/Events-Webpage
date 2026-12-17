@@ -34,12 +34,6 @@ function renderEvent(event){
 
     const imageUrl = event.images?.[0] ?? event.imageUrls;
 
-    if (imageUrl) {
-        const image = container.querySelector("[data-event-image]");
-        image.src = imageUrl;
-        image.alt = event.title ?? "Event image";
-    }
-
     const commentsContainer = container.querySelector("[data-event-comments]");
 
     commentsContainer.replaceChildren();
