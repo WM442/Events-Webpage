@@ -244,3 +244,15 @@ footer {
     box-shadow: 0 8px 20px rgb(0 0 0 / 25%);
     cursor: pointer;
 }
+
+.logo-dark {
+    display:none;
+}
+
+html[data-theme="dark"] .logo-light {
+    display:none;
+}
+
+html[data-theme="dark"] .logo-dark {
+    display:block;
+}
