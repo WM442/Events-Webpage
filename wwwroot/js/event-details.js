@@ -32,8 +32,6 @@ function renderEvent(event){
     container.querySelector("[data-event-date]").textContent = event.eventDate ?? "";
     container.querySelector("[data-event-organizer]").textContent = event.organizer?.fullname ?? "No organizer";
 
-    const imageUrl = event.images?.[0] ?? event.imageUrls;
-
     const commentsContainer = container.querySelector("[data-event-comments]");
 
     commentsContainer.replaceChildren();
