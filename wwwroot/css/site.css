@@ -204,7 +204,7 @@ footer {
     gap: 1.5rem;
     width: 90%;
     max-width: 1100px;
-    margin: 1rem auto 100px;
+    margin: 1rem auto 2rem;
     
 }
 
@@ -226,14 +226,12 @@ footer {
 }
 
 .event-image-carousel-card{
-    flex: 0 0 5em;
-    height: 4.5em;
-    padding: 1em;
+    flex: 0 0 16em;
+    height: 12em;
+    padding: 0;
+    overflow: hidden;
     background: cornflowerblue;
-    font-size: 2.5rem;
     border-radius: .2rem;
-    text-align: center;
-    align-content: center;
     position: relative;
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
