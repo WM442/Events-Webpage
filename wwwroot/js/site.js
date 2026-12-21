@@ -13,6 +13,34 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    const fontSizeOptions = document.querySelectorAll("[data-font-size]");
+    const fontSizes = {
+        small: "14px",
+        medium: "16px",
+        large: "18px"
+    };
+
+    function applyFontSize(sizeName) {
+        const fontSize = fontSizes[sizeName];
+
+        if (!fontSize) return;
+
+        document.documentElement.style.fontSize = fontSize;
+        localStorage.setItem("fontSize", sizeName);
+    }
+
+    const savedFontSize = localStorage.getItem("fontSize");
+    if (savedFontSize && fontSizes[savedFontSize]) {
+        applyFontSize(savedFontSize);
+    }
+
+    fontSizeOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+            applyFontSize(option.dataset.fontSize);
+        });
+    });
+
+
     console.log('DOM fully loaded and parsed');
 
 });
