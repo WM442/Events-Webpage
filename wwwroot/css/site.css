@@ -245,6 +245,13 @@ footer {
     cursor: pointer;
 }
 
+.event-image-carousel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 .logo-dark {
     display:none;
 }
