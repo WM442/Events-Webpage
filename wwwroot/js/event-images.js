@@ -75,5 +75,8 @@ function renderCarousel(images) {
     });
 }
 
-const selectedImages = randomImages(allImages);
-renderCarousel(selectedImages);
+const carousel = document.querySelector("#carousel");
+if (carousel) {
+    const selectedImages = randomImages(allImages);
+    renderCarousel(selectedImages);
+}
