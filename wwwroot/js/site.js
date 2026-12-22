@@ -17,7 +17,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const fontSizes = {
         small: "14px",
         medium: "16px",
-        large: "18px"
+        large: "18px",
+        XL: "20px"
     };
 
     function applyFontSize(sizeName) {

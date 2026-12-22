@@ -125,7 +125,7 @@ body {
 .carousel-card{
     flex: 0 0 5em;
     height: 4.5em;
-    padding: 1em;
+    padding: 0;
     background: cornflowerblue;
     font-size: 2.5rem;
     border-radius: .2rem;
@@ -133,6 +133,13 @@ body {
     align-content: center;
     position: relative;
     transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.carousel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .carousel-card:hover{
