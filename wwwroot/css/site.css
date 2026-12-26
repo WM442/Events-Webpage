@@ -142,11 +142,22 @@ body {
     display: block;
 }
 
-.carousel-card:hover{
+.carousel-card:hover {
     transform: scale(1.06);
     z-index: 1;
     box-shadow: 0 8px 20px rgb(0 0 0 / 25%);
     cursor: pointer;
+}
+
+.events-card:hover {
+    transform: scale(1.06);
+    z-index: 1;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 25%);
+    cursor: pointer;
+}
+
+.events-card {
+    transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 @keyframes spin{
