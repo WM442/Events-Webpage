@@ -76,7 +76,175 @@
         </div>
 </header>
 
+<body>
 
+    <div class="hero min-h-48 bg-base-200">
+        <div class="hero-content text-center">
+            <div class="max-w-md mb-4">
+                <h1 class="text-5xl font-bold">Admin Management</h1>
+                <p class="py-6">
+                    Create event organisers, add events, and manage comments.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 py-8">
+        <section class="card bg-base-100 shadow-xl mb-8">
+            <div class="card-body">
+                <h2 class="card-title">Create Event Organiser</h2>
+
+                <form id="organizer-form">
+                    <label for="organizer-name">Full Name</label>
+                    <input
+                        id="organizer-name"
+                        name="fullname"
+                        type="text"
+                        class="input input-bordered w-full mb-4"
+                        required
+                    />
+
+                    <label for="organizer-email">Email</label>
+                    <input
+                        id="organizer-email"
+                        name="email"
+                        type="email"
+                        class="input input-bordered w-full mb-4"
+                        required
+                    />
+
+                    <label for="organizer-image">Image URL</label>
+                    <input
+                        id="organizer-image"
+                        name="imageUrl"
+                        type="url"
+                        class="input input-bordered w-full mb-4"
+                    />
+
+                    <button type="submit" class="btn btn-primary">
+                        Create Organizer
+                    </button>
+
+                    <p id="organizer=status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="card bg-base-100 shadow-xl mb-8">
+            <div class="card-body">
+                <h2 class="card-title">Create Event</h2>
+
+                <form id="event-form">
+                    <label for="event-category">Category</label>
+                    <input
+                        id="event-category"
+                        name="category"
+                        type="text"
+                        class="input input-bordered w-full mb-4"
+                    />
+
+                    <label for="event-title">Title</label>
+                    <input 
+                        id="event-title"
+                        name="title"
+                        type="text"
+                        class="input input-bordered w-full mb-4"
+                        required
+                    />
+
+                    <label for="event-description">Description</label>
+                    <textarea
+                        id="event-description"
+                        name="description"
+                        class="textarea textarea-bordered w-full mb-4"
+                        required
+                    ></textarea>
+
+                    <label for="event-location">Location</label>
+                    <input 
+                        id="event-location"
+                        name="location"
+                        type="text"
+                        class="input input-bordered w-full mb-4"
+                        required
+                    />
+
+                    <label for="event-date">Event Date</label>
+                    <input 
+                        id="event-date"
+                        name="eventDate"
+                        type="datetime-local"
+                        class="input input-bordered w-full mb-4"
+                    />
+
+                    <label for="event-organizer-id">Organizer ID</label>
+                    <input 
+                        id="event-organizer-id"
+                        name="organizerID"
+                        type="number"
+                        min="1"
+                        class="input input-bordered w-full mb-4"
+                    />
+
+                    <label for="event-images">Image URLs</label>
+                    <input  
+                        id="event-images"
+                        name="eventUrls"
+                        type="text"
+                        placeholder="url1, url2, url3"
+                        class="input input-bordered w-full mb-4"
+                    />
+
+                    <button type="submit" class="btn btn-primary">
+                        Create Event
+                    </button>
+
+                    <p id="event-status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+                <h2 class="card-title">Add Comment</h2>
+
+                <form id="comment-form">
+                    <label for="comment-event-id">Event ID</label>
+                    <input 
+                        id="comment-event-id"
+                        name="eventID"
+                        type="number"
+                        min="1"
+                        class="input input-bordered w-full mb-4"
+                        required
+                    />
+
+                    <label for="comment-author">Author</label>
+                    <input 
+                        id="comment-author"
+                        name="author"
+                        type="text"
+                        class="input input-bordered w-full mb-4"
+                        required
+                    />
+
+                    <label for="event-title">Comment</label>
+                    <textarea 
+                        id="comment-content"
+                        name="content"
+                        class="textarea textarea-bordered w-full mb-4"
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        Add Comment
+                    </button>
+                    <p id="comment-status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
 
 
 <footer>
