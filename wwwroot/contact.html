@@ -91,41 +91,72 @@
         <div class="card-body">
           <form>
             <div class="form-control mb-4">
-              <label class="label">
-                <span class="label-text">Name</span>
+              <label for="fullname" class="label">
+                <span class="label-text">Full Name</span>
               </label>
-              <input type="text" placeholder="Your name" class="input input-bordered" required />
+              <input 
+                  id="fullname"
+                  name="fullname"
+                  type="text" 
+                  pattern="[A-Za-z]+"
+                  title="Letters and spaces only"
+                  placeholder="Your full name" 
+                  class="input input-bordered" 
+                  required />
             </div>
 
             <div class="form-control mb-4">
-              <label class="label">
+              <label for="email" class="label">
                 <span class="label-text">Email</span>
               </label>
-              <input type="email" placeholder="your.email@example.com" class="input input-bordered" required />
+              <input 
+                  id="email"
+                  name="email"
+                  type="email" 
+                  placeholder="your.email@example.com" 
+                  class="input input-bordered" 
+                  required />
             </div>
 
             <div class="form-control mb-4">
-              <label class="label">
-                <span class="label-text">Subject</span>
+              <label for="phone" class="label">
+                <span class="label-text">Phone</span>
               </label>
-              <input type="text" placeholder="Message subject" class="input input-bordered" required />
+              <input 
+                  id="phone"
+                  name="phone"
+                  type="tel" 
+                  placeholder="+44 1234 567890" 
+                  class="input input-bordered" 
+                  required />
             </div>
 
             <div class="form-control mb-6">
-              <label class="label">
+              <label for="content" class="label">
                 <span class="label-text">Message</span>
               </label>
-              <textarea class="textarea textarea-bordered h-32" placeholder="Your message" required></textarea>
+              <textarea 
+                  id="content"
+                  name="content"
+                  class="textarea textarea-bordered h-32" 
+                  placeholder="Your message" 
+                  required
+              ></textarea>
             </div>
 
             <div class="form-control">
               <button type="submit" class="btn btn-primary btn-lg w-full">Send Message</button>
             </div>
           </form>
+          <section class="container mx-auto px-4 py-8 max-w-2xl">
+              <h2 class="text-3xl font-bold mb-4">Contact Messages</h2>
+              <div id="messages-list"></div>
+          </section>
         </div>
       </div>
     </section>
 
+    <script>src="js/contact.js"</script>
     <script src="js/site.js"></script>
 
 <footer>
