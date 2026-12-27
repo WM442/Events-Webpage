@@ -279,3 +279,17 @@ html[data-theme="dark"] .logo-light {
 html[data-theme="dark"] .logo-dark {
     display:block;
 }
+
+#backToTopBtn {
+    display: none;
+    position: none;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#backToTopBtn.show {
+    display: block;
+    opacity: 1;
+}

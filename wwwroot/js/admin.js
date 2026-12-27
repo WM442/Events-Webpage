@@ -5,7 +5,7 @@ const eventForm = document.querySelector('#event-form');
 const commentForm = document.querySelector('#comment-form');
 
 const organizerStatus = document.querySelector('#organizer-status');
-const EventStatus = document.querySelector('#event-status');
+const eventStatus = document.querySelector('#event-status');
 const commentStatus = document.querySelector('#comment-status');
 
 function showStatus(element, message, isError = false) {
@@ -90,7 +90,7 @@ eventForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    const formData = new formData(eventForm);
+    const formData = new FormData(eventForm);
 
     const payload = {
         category: String(formData.get("category") ?? "").trim(),
@@ -131,7 +131,7 @@ commentForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    const formData = new formData(commentForm);
+    const formData = new FormData(commentForm);
 
     const payload = {
         eventId: Number(formData.get("eventId")),
