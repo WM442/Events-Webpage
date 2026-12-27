@@ -125,7 +125,7 @@
                         Create Organizer
                     </button>
 
-                    <p id="organizer=status" aria-live="polite"></p>
+                    <p id="organizer-status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
@@ -180,7 +180,7 @@
                     <label for="event-organizer-id">Organizer ID</label>
                     <input 
                         id="event-organizer-id"
-                        name="organizerID"
+                        name="organizerId"
                         type="number"
                         min="1"
                         class="input input-bordered w-full mb-4"
@@ -189,7 +189,7 @@
                     <label for="event-images">Image URLs</label>
                     <input  
                         id="event-images"
-                        name="eventUrls"
+                        name="imageUrls"
                         type="text"
                         placeholder="url1, url2, url3"
                         class="input input-bordered w-full mb-4"
@@ -212,7 +212,7 @@
                     <label for="comment-event-id">Event ID</label>
                     <input 
                         id="comment-event-id"
-                        name="eventID"
+                        name="eventId"
                         type="number"
                         min="1"
                         class="input input-bordered w-full mb-4"
@@ -228,7 +228,7 @@
                         required
                     />
 
-                    <label for="event-title">Comment</label>
+                    <label for="comment-content">Comment</label>
                     <textarea 
                         id="comment-content"
                         name="content"
@@ -256,4 +256,5 @@
 
 
 <script src="js/site.js"></script>
+<script src="js/admin.js"></script>
 </html>
