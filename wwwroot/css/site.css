@@ -281,15 +281,29 @@ html[data-theme="dark"] .logo-dark {
 }
 
 #backToTopBtn {
-    display: none;
-    position: none;
+    position: fixed;
     bottom: 20px;
     right: 20px;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 20, 147, 0.5);
+    color: white;
+    cursor: pointer;
     opacity: 0;
-    transition: opacity 0.3s ease-in-out;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: 
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
 }
 
 #backToTopBtn.show {
-    display: block;
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
 }

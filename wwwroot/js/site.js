@@ -41,21 +41,28 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    window.onscroll = function() {scrollFunction()};
+    const backToTopBtn = document.querySelector('#backToTopBtn');
 
-    function scrollFunction() {
-        const backToTopBtn = document.getElementById("backToTopBtn");
-        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-            backToTopBtn.classList.add("show");
-        } else {
-            backToTopBtn.classList.remove("show");
+    if (backToTopBtn) {
+        function updateBackToTopButton() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add("show");
+            } else {
+                backToTopBtn.classList.remove("show");
+            }
         }
     }
 
-    function scrollToTop() {
-        document.body.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-    }
+    window.addEventListener("scroll", updateBackToTopButton);
+    backToTopBtn.addEventListener("click", ()  => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+    updateBackToTopButton();
 
 
     console.log('DOM fully loaded and parsed');
