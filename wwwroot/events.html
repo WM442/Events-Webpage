@@ -77,8 +77,36 @@
 </header>
 
 <body>
-    <div class="hero min-h-48 bg-base-200">
-    <main id="dynamic-content" class="events-page-container grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></main>
+
+<div class="container mx-auto px-4 py-4 flex flex-wrap items-center gap-6">
+    <div class="flex items-center gap-2">
+        <label for="category-filter" class="font-bold">
+            Filter:
+        </label>
+
+        <select
+            id="category-filter"
+            class="select select-bordered"
+        >
+            <option value="all">All Categories</option>
+        </select>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <label for="category-sort" class="font-bold">
+            Sort:
+        </label>
+
+        <select id="category-sort" class="select select-bordered">
+        <option value="none">No Sorting</option>
+        <option value="category-az">Category: A-Z</option>
+        <option value="category-za">Category: Z-A</option>
+        </select>
+    </div>
+</div>
+
+<div class="hero min-h-48 bg-base-200">
+<main id="dynamic-content" class="events-page-container grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></main>
 
 <template id="event-card-template">
     <button type="button" class="card events-card bg-base-100 shadow-xl text-left">

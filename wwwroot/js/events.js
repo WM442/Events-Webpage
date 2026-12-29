@@ -1,5 +1,6 @@
 const API_BASE = "/api";
 const container = document.querySelector("#dynamic-content");
+let allEvents = [];
 
 async function getToken(){
     let token = sessionStorage.getItem("apiToken");
@@ -19,6 +20,7 @@ async function getToken(){
     }
 
     return token;
+
 }
 
 const categoryImages = {
@@ -70,6 +72,54 @@ function renderEvents(events) {
   }
 }
 
+function fillCategoryFilter(events) {
+  const filter = document.querySelector("#category-filter");
+
+  if (!filter) {
+    return;
+  }
+
+  const categories = [
+    ...new Set(
+      events
+            .map((event) => event.category?.trim())
+            .filter(Boolean)
+    )
+  ].sort();
+
+  for (const category of categories) {
+    const option = document.createElement("option");
+    option.value = category.toLowerCase();
+    option.textContent = category;
+    filter.append(option);
+  }
+}
+
+function applyCategoryFilter() {
+  const filter = document.querySelector("#category-filter");
+  const selectedCategory = filter.value;
+
+  const filteredEvents = selectedCategory === "all"
+      ? allEvents
+      : allEvents.filter((event) => 
+          event.category?.trim().toLowerCase() === selectedCategory);
+    
+  renderEvents(filteredEvents);
+}
+
+function sortByCategory() {
+  const sort = document.querySelector("#category-sort").value;
+
+  if (sort === "category-az") {
+    const sortedEvents = [...allEvents].sort((eventA, eventB) => 
+    (eventA.category ?? "").localeCompare(eventB.category) ?? "");
+
+    renderEvents(sortedEvents);
+  } else {
+    renderEvents(allEvents);
+  }
+}
+
 async function loadEvents(){
     try {
         const token = await getToken();
@@ -80,12 +130,19 @@ async function loadEvents(){
         if (!response.ok) throw new Error(`Events request failed (${response.status})`);
 
         const events = await response.json();
+        allEvents = events;
+        fillCategoryFilter(events);
         renderEvents(events);
         } catch(error){
             console.error(error);
             container.textContent = "Could not load events.";
         }
     }
+
+const categoryFilter = document.querySelector("#category-filter");
+if (categoryFilter) {
+  categoryFilter.addEventListener("change", applyCategoryFilter);
+}
 
 async function addEvent() {
   const token = await getToken();
