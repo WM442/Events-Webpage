@@ -180,8 +180,3 @@ async function addEvent() {
 }
 
 loadEvents();
-
-/*addEvent()
-    .then(event => console.log("Created event:", event))
-    .catch(error => console.error(error));
-*/
