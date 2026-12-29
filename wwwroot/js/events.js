@@ -95,7 +95,22 @@ function fillCategoryFilter(events) {
   }
 }
 
-function applyCategoryFilter() {
+function sortByCategory(events) {
+  const sort = document.querySelector("#category-sort").value;
+
+  if (sort === "category-az") {
+    return [...events].sort((eventA, eventB) => 
+    (eventA.category ?? "").localeCompare(eventB.category ?? ""));
+  }
+
+  if (sort === "category-za") {
+    return [...events].sort((eventA, eventB) =>
+    (eventB.category ?? "").localeCompare(eventA.category ?? ""));
+  }
+  return [...events];
+}
+
+function applyCategoryAndSort() {
   const filter = document.querySelector("#category-filter");
   const selectedCategory = filter.value;
 
@@ -104,20 +119,8 @@ function applyCategoryFilter() {
       : allEvents.filter((event) => 
           event.category?.trim().toLowerCase() === selectedCategory);
     
-  renderEvents(filteredEvents);
-}
-
-function sortByCategory() {
-  const sort = document.querySelector("#category-sort").value;
-
-  if (sort === "category-az") {
-    const sortedEvents = [...allEvents].sort((eventA, eventB) => 
-    (eventA.category ?? "").localeCompare(eventB.category) ?? "");
-
-    renderEvents(sortedEvents);
-  } else {
-    renderEvents(allEvents);
-  }
+  const sortedEvents = sortByCategory(filteredEvents);
+  renderEvents(sortedEvents);
 }
 
 async function loadEvents(){
@@ -141,7 +144,12 @@ async function loadEvents(){
 
 const categoryFilter = document.querySelector("#category-filter");
 if (categoryFilter) {
-  categoryFilter.addEventListener("change", applyCategoryFilter);
+  categoryFilter.addEventListener("change", applyCategoryAndSort);
+}
+
+const categorySort = document.querySelector("#category-sort");
+if (categorySort) {
+  categorySort.addEventListener("change", applyCategoryAndSort);
 }
 
 async function addEvent() {
